@@ -47,9 +47,7 @@ export default function DicomViewer({
         await csRenderInit()
         await csToolsInit()
 
-        if (!dicomImageLoader.default.initialized) {
-          dicomImageLoader.init({ maxWebWorkers: navigator.hardwareConcurrency || 4 })
-        }
+        dicomImageLoader.init({ maxWebWorkers: navigator.hardwareConcurrency || 4 })
 
         if (!isMounted) return
 

@@ -84,9 +84,8 @@ export default function StreamViewer({
 
         if (!viewport) throw new Error("Failed to create viewport")
 
-        // Set all image IDs as a stack (cast to any to avoid type issues with dynamic import)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        await (viewport as any).setStack(imageIds, 0)
+        // Set all image IDs as a stack
+        await (viewport as unknown as { setStack: (ids: string[], index: number) => Promise<void> }).setStack(imageIds, 0)
         renderingEngine.render()
 
         if (isMounted) {

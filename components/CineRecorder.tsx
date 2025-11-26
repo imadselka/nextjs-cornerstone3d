@@ -61,8 +61,7 @@ export default function CineRecorder({ onRecordingComplete, className = "" }: Ci
       setProgress(40)
 
       // Check for number of frames using the raw image data
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const imageData = (image as any).data
+      const imageData = (image as unknown as Record<string, unknown>).data as { string?: (tag: string) => string | undefined }
       let numberOfFrames = 1
       if (imageData?.string) {
         const framesStr = imageData.string('x00280008')
