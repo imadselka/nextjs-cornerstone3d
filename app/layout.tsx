@@ -15,8 +15,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className="h-full antialiased">
+      <body className={`${inter.className} h-full bg-[#050505] text-gray-100 overflow-hidden`}>
+        {children}
+      </body>
     </html>
   );
 }
